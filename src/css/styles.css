@@ -108,17 +108,20 @@ table td, table th {
   margin-top: 1em;
 }
 
-.login-form {
+.form {
   display: flex;
   flex-direction: column;
   gap: 1em;
 }
 
-.login-form .field {
+.form .field {
   display: flex;
-  justify-content: space-between;
   align-items: center;
   gap: 1em;
+}
+
+.login-login-form .field {
+  justify-content: space-between;
 }
 
 .error {
@@ -129,4 +132,9 @@ table td, table th {
 
 .error:empty {
   display: none;
+}
+
+.sidebar-nav {
+  display: flex;
+  justify-content: space-between;
 }

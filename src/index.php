@@ -11,6 +11,7 @@ require_once './models/TableModel.php';
 require_once './controllers/AuthController.php';
 require_once './controllers/DatabaseController.php';
 require_once './controllers/TableController.php';
+require_once './controllers/SqlController.php';
 
 $view = $_GET['view'] ?? 'login';
 
@@ -33,6 +34,14 @@ switch ($view) {
 
     case 'table':
         (new TableController())->show();
+        break;
+
+    case 'sql':
+        (new SqlController())->index();
+        break;
+
+    case 'sql-execute':
+        (new SqlController())->execute();
         break;
 
     default:

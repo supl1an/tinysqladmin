@@ -38,4 +38,7 @@
 
 </ul>
 
-<a href="?view=logout" class="logout-btn btn">Logout</a>
+<div class="sidebar-nav">
+    <a href="?view=logout" class="logout-btn btn">Logout</a>
+    <a href="?view=sql" class="sql-btn btn">SQL</a>
+</div>
