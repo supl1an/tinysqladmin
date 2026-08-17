@@ -3,27 +3,14 @@
 /** @var array $databases */
 ?>
 
-<h1>Databases</h1>
-
+<h2>Databases</h2>
 <ul>
-
     <?php foreach ($databases as $db): ?>
-
         <li>
-
-            <a href="
-index.php?
-controller=Dashboard
-&action=tables
-&database=<?= $db ?>
-">
-
+            <a href="index.php?view=database&name=<?= $db ?>">
                 <?= $db ?>
-
             </a>
-
         </li>
-
     <?php endforeach; ?>
 
 </ul>

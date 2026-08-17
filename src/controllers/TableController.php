@@ -11,29 +11,34 @@ class TableController extends Controller
         $database = $_GET['database'] ?? '';
         $table = $_GET['table'] ?? '';
 
-        $model = new TableModel();
+        try {
 
-        $tables = $model->all($database);
-        $totalRows = $model->count($database, $table);
-        $totalPages = max(1, (int) ceil($totalRows / $perPage));
-        $pageNumber = min($pageNumber, $totalPages);
-        $offset = ($pageNumber - 1) * $perPage;
+            $model = new TableModel();
 
-        $rows = $model->rows($database, $table, $perPage, $offset);
+            $tables = $model->all($database);
+            $totalRows = $model->count($database, $table);
+            $totalPages = max(1, (int) ceil($totalRows / $perPage));
+            $pageNumber = min($pageNumber, $totalPages);
+            $offset = ($pageNumber - 1) * $perPage;
 
-        $columns = $model->columns($database, $table);
+            $rows = $model->rows($database, $table, $perPage, $offset);
 
-        $this->view('dashboard/table', [
-            'tables' => $tables,
-            'selectedDatabase' => $database,
-            'selectedTable' => $table,
-            'columns' => $columns,
-            'rows' => $rows,
+            $columns = $model->columns($database, $table);
 
-            'pageNumber' => $pageNumber,
-            'perPage' => $perPage,
-            'totalRows' => $totalRows,
-            'totalPages' => $totalPages,
-        ]);
+            $this->view('dashboard/table', [
+                'tables' => $tables,
+                'selectedDatabase' => $database,
+                'selectedTable' => $table,
+                'columns' => $columns,
+                'rows' => $rows,
+
+                'pageNumber' => $pageNumber,
+                'perPage' => $perPage,
+                'totalRows' => $totalRows,
+                'totalPages' => $totalPages,
+            ]);
+        } catch (PDOException $e) {
+            $this->error($e->getMessage());
+        }
     }
 }

@@ -1,3 +1,8 @@
+<?php
+
+/** @var string $content */
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -13,7 +18,9 @@
 
     <?php if ($this->isAuthenticated()): ?>
         <aside>
-            <h1>tinySQLadmin</h1>
+            <a href="?view=databases">
+                <h1>tinySQLadmin</h1>
+            </a>
             <?php require './views/layouts/sidebar.php'; ?>
         </aside>
     <?php endif; ?>
@@ -21,9 +28,7 @@
     <main>
         <?php require $content; ?>
     </main>
-    <script>
-        console.log(<?= json_encode($_SESSION) ?>)
-    </script>
+
 </body>
 
 </html>

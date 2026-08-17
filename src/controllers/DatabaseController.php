@@ -19,14 +19,19 @@ class DatabaseController extends Controller
         $this->requireAuth();
         $database = $_GET['name'] ?? '';
 
-        $model = new DatabaseModel();
+        try {
 
-        $tables = $model->tables($database);
+            $model = new DatabaseModel();
 
-        $this->view('dashboard/tables', [
-            'tables' => $tables,
-            'selectedDatabase' => $database,
-            'selectedTable' => null,
-        ]);
+            $tables = $model->tables($database);
+
+            $this->view('dashboard/tables', [
+                'tables' => $tables,
+                'selectedDatabase' => $database,
+                'selectedTable' => null,
+            ]);
+        } catch (PDOException $e) {
+            $this->error($e->getMessage());
+        }
     }
 }

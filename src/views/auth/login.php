@@ -1,6 +1,6 @@
 <div class="login-form-wrapper">
     <h1>TinySqlAdmin</h1>
-    <form action="index.php?controller=Auth&action=authenticate" class="login-form container" method="post">
+    <form action="index.php?view=auth/login" class="login-form container" method="post">
         <div class="field">
             <label for="host" class="label">Host:</label>
             <input class="input" name="host" value="localhost">
@@ -19,4 +19,5 @@
         </div>
         <button class="btn submit" type="submit">Log in</button>
     </form>
+    <div class="error"><?= $error; ?></div>
 </div>

@@ -18,7 +18,7 @@ class AuthController extends Controller
 
             try {
                 // Test the credentials
-                $pdo = new PDO(
+                new PDO(
                     "mysql:host={$host}",
                     $username,
                     $password,

@@ -37,4 +37,14 @@ class Controller
         header('Location: ' . $url);
         exit;
     }
+
+    protected function error(string $message): void
+    {
+        $this->view('error/index', [
+            'tables' => [],
+            'selectedDatabase' => null,
+            'selectedTable' => null,
+            'error' => $message,
+        ]);
+    }
 }

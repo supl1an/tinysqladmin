@@ -27,6 +27,8 @@ aside {
   padding: 1em;
   display: flex;
   flex-direction: column;
+  resize: horizontal;
+  overflow: auto;
 }
 
 aside > ul {
@@ -117,4 +119,14 @@ table td, table th {
   justify-content: space-between;
   align-items: center;
   gap: 1em;
+}
+
+.error {
+  background-color: var(--danger);
+  padding: 1em;
+  margin-top: 1em;
+}
+
+.error:empty {
+  display: none;
 }
