@@ -1,0 +1,120 @@
+:root {
+  --bg: #f5f9f6c4;
+  --surface: #b4becd;
+  --primary: #38bdf8;
+  --secondary: #818cf8;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --danger: #fb7185;
+  --text: #0a0f0b;
+  --border: #334155;
+}
+
+body {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+main {
+  flex-grow: 1;
+  padding: 1em;
+}
+
+aside {
+  background-color: var(--surface);
+  padding: 1em;
+  display: flex;
+  flex-direction: column;
+}
+
+aside > ul {
+  flex-grow: 1;
+}
+
+ul {
+  padding-left: 1em;
+}
+
+aside a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+aside a:hover {
+  text-decoration: underline;
+}
+
+h1 {
+  text-align: center;
+}
+
+h2 {
+  border-bottom: 2px solid;
+  padding-bottom: 0.5em;
+}
+
+.btn {
+  appearance: none;
+  border: none;
+  background-color: var(--primary);
+  padding: 0.5em;
+  cursor: pointer;
+  width: fit-content;
+  color: var(--bg);
+}
+
+.btn:hover {
+  background-color: var(--secondary);
+  text-decoration: none;
+}
+
+.container {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  padding: 2em;
+}
+
+.input {
+  appearance: none;
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  padding: 0.5em;
+  color: var(--text);
+}
+
+main:has(.login-form-wrapper) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+table, th, td {
+  border: 1px solid;
+}
+
+table td, table th {
+  padding: 0.25em;
+}
+
+.pagination {
+  margin-top: 1em;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+
+.login-form .field {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1em;
+}
