@@ -1,3 +1,12 @@
+<?php
+
+/** @var string $database */
+/** @var string $table */
+/** @var int $totalPages */
+/** @var int $pageNumber */
+
+?>
+
 <h2><?= $database . '.' . $table; ?>
 </h2>
 
